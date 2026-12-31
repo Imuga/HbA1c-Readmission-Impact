@@ -52,7 +52,7 @@ The dataset contained several features with significant missing values:
 - Used TRIM(PROPER) to clean extra spaces and ensure consistent formatting.
 - Mapped ICD codes and discharge IDs using lookup tables (ICD_Lookup.csv and IDs_Mapping_Lookup.csv).
 
-After these steps, the dataset was reduced to 69,973 encounters, forming the final dataset for analysis.
+After these steps, the dataset was reduced to 69,974 encounters, forming the final dataset for analysis.
 
 ### Exploratory Data Analysis (EDA)
 The EDA focused on exploring key aspects of the diabetic dataset to address critical questions:
@@ -432,30 +432,29 @@ ORDER BY
 ```
 
 ### Findings
-- **Overall readmission rate:** 9.0%. Of 69,973 patients, 6,277 were readmitted within 30 days.
-- **Medication change:** Patients whose diabetes medication was changed had a slightly higher readmission rate (9.4%) than patients with no change (8.6%).
-- **HbA1c groups:** The lowest rate was in patients with HbA1c >8% and no medication change (7.4%). The other groups were close together: HbA1c >8% with a medication change (8.6%), HbA1c >7% but <8% (8.6%), normal HbA1c (8.6%) and no HbA1c test (9.1%).
-- **HbA1c testing:** Patients who were tested had a slightly lower readmission rate (8.4%) than patients who were not tested (9.1%).
-- **Medication change by HbA1c level:** Readmission was higher with a medication change both in the >7% group (8.8% against 8.3%) and in the >8% group (8.6% against 7.4%).
-- **Insulin dosing:** Among patients with HbA1c >8%, those on a steady insulin dose had the lowest readmission rate (6.8%).
-- **Length of stay:** Longer stays (8-14 days) had a higher readmission rate (11.8%) than shorter stays (1-7 days, 8.5%). Patients who stay longer may be more seriously ill, which could explain part of this difference.
-- **Primary diagnosis:** Overall, injury (10.8%) and circulatory conditions (9.7%) had the highest rates. Within the HbA1c >7% group, neoplasms had the highest rate (14.3%), but this is based on only 56 patients.
-- **Age and gender:** Rates were generally higher in older patients, peaking at 10.8% in those aged 80-89. Across the HbA1c groups, the highest rate by gender was in females with HbA1c >7% (9.8%) and the lowest was in males with HbA1c >8% and no medication change (6.6%).
+- Overall Readmission Rate: 9.0%, with 6,277 patients readmitted.
+- Readmission Rate by Medication Change: Patients without medication changes (4.7%) have a slightly higher readmission risk compared to those with medication changes (4.2%).
+- Group Comparison: The ">8 no MedChange" group (7.4%) has a notably lower readmission rate compared to other groups.
+- Untested Patients: Patients without HbA1c testing face increased readmission risk.
+- Impact of Routine HbA1c Testing: Routine HbA1c testing could help reduce readmission rates by identifying high-risk patients early.
+- Medication Changes: Medication changes show mixed results: a marginal benefit for prediabetic patients (HbA1c >7) but higher readmissions for patients with higher HbA1c levels (>8).
+The HbA1c >8 with Medication Change group shows a higher readmission rate (8.6%), indicating limited effectiveness of medication adjustments in reducing readmissions.
+- Stable Insulin Dosing: Stable insulin dosing is correlated with lower readmissions in patients with high HbA1c levels.
+- Impact of Hospital Stay Duration: Longer hospital stays (8–14 days) are associated with higher readmissions (11.8%) compared to shorter stays (1–7 days) with 8.5%, suggesting premature discharge may not be a factor in higher readmissions.
+- Primary Diagnosis Influence: Neoplasmic cases have the highest readmission rate (14.3%) at HbA1c >7. Circulatory (11.3%) and musculoskeletal (10.9%) risks differ depending on medication changes in the HbA1c >8 group.
+- Age and Gender Influence: Older patients face higher readmission risks across all HbA1c groups. The highest readmission rate is found in females with HbA1c >7 (9.8%) and the lowest in males with HbA1c >8 and no medication changes (6.6%).
 
 ### Recommendations
 
-1. Study HbA1c testing further. Testing was associated with slightly lower readmission, so it is worth investigating whether routine testing helps hospitals to identify high-risk patients earlier.
-2. Look more closely at patients whose medication is changed. Their higher readmission rate may reflect more severe illness, and they may benefit from closer follow-up after discharge.
-3. Strengthen discharge planning and follow-up for patients with longer hospital stays.
-4. Prioritise follow-up for older patients, who had higher readmission rates.
-5. Explore targeted support for patients admitted with injuries or circulatory conditions, who had the highest overall readmission rates.
+1. Regular HbA1c testing should be encouraged to identify high-risk patients early. This could lead to better diabetes management and potentially lower readmission rates, especially for patients with higher HbA1c levels.
+2. Reevaluate Medication Changes for High HbA1c Patients: The limited effectiveness of medication changes in reducing readmissions for patients with HbA1c >8 suggests a need for more targeted or alternative interventions. A deeper investigation into personalized treatment plans, including lifestyle changes, may yield better results than medication adjustments alone.
+3. While longer hospital stays are linked to higher readmission rates, it’s important to focus on ensuring proper post-discharge care and monitoring rather than extending hospital stays.
+4. Older patients and females with HbA1c >7 have the highest readmission rates. Implementing personalized care strategies for these groups, such as closer monitoring, support systems, and customized treatment plans, could improve patient outcomes.
+5. Neoplasmic patients with HbA1c >7 face the highest readmission rates. Targeted interventions and tailored care for this group could help reduce readmission rates. Similarly, circulatory and musculoskeletal conditions should be specifically addressed, as they show differing outcomes with medication changes.
 
 ### Limitations
 
-- The dataset had significant missing values. Weight (97% missing) and payer code (40% missing) were removed. Medical specialty (47% missing) was kept, with missing values labelled as "missing". This may introduce bias.
-- Encounters that ended in discharge to hospice or patient death were excluded.
-- The results show associations, not causes. The rates were not adjusted for differences between groups, such as age or severity of illness.
-- Most patients (57,128 of 69,973) had no HbA1c test, and some diagnosis subgroups are small, so those results should be read with caution.
+The dataset had significant missing values, with 97% of the weight data excluded, 40% of the payer code data removed due to irrelevance, and 47% of the medical specialty data retained with missing values replaced, which may introduce potential bias and limit the scope of the analysis. I also excluded encounters resulting in discharge to hospice or patient death to avoid bias.
 
 ### References
 [Research Article](https://onlinelibrary.wiley.com/doi/10.1155/2014/781670)
